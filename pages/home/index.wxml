@@ -1,0 +1,153 @@
+<view class="home" wx:if="{{lesson}}">
+
+  <!-- 笔记本横线纹背景 + 径向光晕 在 wxss 实现 -->
+
+  <!-- 日期 + 品牌 -->
+  <view class="home-brand">
+    <text class="brand-date">—— {{todayDate}} · Day {{lesson.day}} ——</text>
+    <view class="brand-tag">
+      <image class="icon-plane-sm" src="/images/icons/plane-terra.svg" mode="aspectFit" />
+      <text> 外派日记</text>
+    </view>
+  </view>
+
+  <!-- 标题区 -->
+  <view class="day-header">
+    <text class="day-label-v4">{{dayLabel}}</text>
+    <view class="day-title-row">
+      <text class="day-num-v4">{{dayNum}}</text>
+      <text class="day-title-v4">{{lesson.title}}</text>
+    </view>
+    <!-- SVG 波浪线用 image 或纯 CSS 模拟 -->
+    <view class="wavy-line"></view>
+  </view>
+
+  <!-- 登机牌 -->
+  <view class="boarding-pass">
+    <!-- 顶部撕裂缺口 -->
+    <view class="pass-notch"></view>
+    <view class="pass-top">
+      <view class="pass-airport">
+        <text class="pass-iata">PEK</text>
+        <text class="pass-city">北京 · 首都</text>
+      </view>
+      <view class="pass-route">
+        <view class="pass-dash"></view>
+        <image class="pass-plane" src="/images/icons/plane-terra.svg" mode="aspectFit" />
+        <view class="pass-dash"></view>
+      </view>
+      <view class="pass-airport pass-airport-r">
+        <text class="pass-iata">SFO</text>
+        <text class="pass-city">旧金山 · 国际</text>
+      </view>
+    </view>
+    <!-- 撕纸线 -->
+    <view class="pass-tear"></view>
+    <view class="pass-bottom">
+      <view class="pass-meta">
+        <text class="pass-meta-label">FLIGHT</text>
+        <text class="pass-meta-value">UA888</text>
+      </view>
+      <view class="pass-meta">
+        <text class="pass-meta-label">TIME</text>
+        <text class="pass-meta-value">11h 30m</text>
+      </view>
+      <view class="pass-meta">
+        <text class="pass-meta-label">SEAT</text>
+        <text class="pass-meta-value">24A</text>
+      </view>
+      <view class="pass-meta">
+        <text class="pass-meta-label">DATE</text>
+        <text class="pass-meta-value pass-meta-accent">MAY 13</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今天的故事 -->
+  <view class="story-section">
+    <view class="section-head">
+      <text class="section-tag">今天的故事</text>
+      <view class="section-line"></view>
+    </view>
+    <text class="story-text">{{lesson.intro_zh}}</text>
+    <view class="wavy-line-short"></view>
+  </view>
+
+  <!-- 撕纸分隔线 -->
+  <view class="torn-line"></view>
+
+  <!-- 今天终极任务 -->
+  <view class="tasks-section">
+    <view class="section-head">
+      <text class="section-tag">今天终极任务</text>
+      <view class="section-line"></view>
+    </view>
+    <view class="tasks-list">
+      <!-- 已完成 -->
+      <view class="task-item task-done" wx:for="{{completedTasks}}" wx:key="*this">
+        <view class="task-check">
+          <text class="check-icon">✓</text>
+        </view>
+        <text class="task-text task-text-done">{{item}}</text>
+      </view>
+      <!-- 进行中 -->
+      <view class="task-item task-active">
+        <view class="task-circle-dash"></view>
+        <text class="task-text">{{activeTask}}</text>
+        <view class="task-badge">进行中</view>
+      </view>
+      <!-- 待做 -->
+      <view class="task-item task-pending" wx:for="{{pendingTasks}}" wx:key="*this">
+        <view class="task-circle-dash"></view>
+        <text class="task-text task-text-faint">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今天六个场景 -->
+  <view class="scenes-section">
+    <view class="scenes-head">
+      <text class="section-tag">今天的六个场景 ↘</text>
+      <text class="scenes-progress">{{doneCount}}/6 已完成 · 共 30 min</text>
+    </view>
+    <view class="scenes-list">
+      <block wx:for="{{modules}}" wx:key="key">
+        <!-- 已完成 -->
+        <view class="scene-item scene-done" wx:if="{{item.done}}" data-key="{{item.key}}" bindtap="onTapModule">
+          <view class="scene-check"><text class="check-icon">✓</text></view>
+          <text class="scene-name scene-name-done">{{item.index}}. {{item.title}}</text>
+          <text class="scene-min">{{item.minutes}}m</text>
+        </view>
+        <!-- 进行中 -->
+        <view class="scene-item scene-active" wx:elif="{{item.active}}" data-key="{{item.key}}" bindtap="onTapModule">
+          <view class="scene-active-dot">{{item.index}}</view>
+          <text class="scene-name">{{item.title}} <text class="scene-active-label">★ 进行中</text></text>
+          <text class="scene-min scene-min-active">{{item.minutes}}m</text>
+        </view>
+        <!-- 待做 -->
+        <view class="scene-item scene-pending" wx:else data-key="{{item.key}}" bindtap="onTapModule">
+          <view class="scene-pending-dot"></view>
+          <text class="scene-name scene-name-faint">{{item.index}}. {{item.title}}</text>
+          <text class="scene-min">{{item.minutes}}m</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- CTA -->
+  <view class="cta-zone">
+    <button class="cta" hover-class="button-press" bindtap="onTapStart">
+      <text class="cta-text">{{ctaLabel}}</text>
+      <view class="cta-stamp">{{doneCount}}/6</view>
+    </button>
+  </view>
+</view>
+
+<view class="skeleton" wx:else>
+  <view class="sk-block" style="height: 60rpx; width: 60%;"></view>
+  <view class="sk-block" style="height: 120rpx;"></view>
+  <view class="sk-block" style="height: 240rpx;"></view>
+  <view class="sk-block" style="height: 80rpx;"></view>
+  <view class="sk-block" style="height: 160rpx;"></view>
+  <view class="sk-block" style="height: 320rpx;"></view>
+</view>

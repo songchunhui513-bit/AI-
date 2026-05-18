@@ -1,0 +1,74 @@
+/* ============================================================
+   app.wxss · 全局样式
+   引入 design tokens + 重置 + 基础排版
+   ============================================================ */
+
+@import "./styles/tokens.wxss";
+
+page {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ff-serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+view, text, button, input, textarea {
+  box-sizing: border-box;
+}
+
+/* ---------- 排版基础 ---------- */
+.serif      { font-family: var(--ff-serif); }
+.italic     { font-family: var(--ff-italic); font-style: italic; }
+.script     { font-family: var(--ff-script); }
+.zh         { font-family: var(--ff-zh); }
+
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted      { color: var(--muted); }
+.muted-2    { color: var(--muted-2); }
+
+.tabular    { font-variant-numeric: tabular-nums; }
+
+/* ---------- 纸面卡片基类 ---------- */
+.paper-card {
+  background: var(--grad-paper-card);
+  border: var(--bw-card) solid var(--line-card);
+  border-radius: var(--r-5);
+  box-shadow: var(--sh-card), var(--sh-inner-hi);
+  padding: var(--space-5);
+}
+
+/* ---------- CTA 基类 ---------- */
+.cta-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: var(--fs-body-l);
+  letter-spacing: var(--ls-cta);
+  padding: 28rpx 64rpx;
+  box-shadow: var(--sh-cta);
+  border: none;
+}
+.cta-primary::after { border: none; }
+
+.cta-warm {
+  background: var(--amber);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: var(--fs-body-l);
+  letter-spacing: var(--ls-cta);
+  padding: 28rpx 64rpx;
+  box-shadow: var(--sh-cta-warm);
+  border: none;
+}
+.cta-warm::after { border: none; }

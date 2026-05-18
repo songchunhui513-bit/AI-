@@ -1,0 +1,107 @@
+<!--pages/placement/index.wxml-->
+<!-- v4 定稿还原 · 入境检查 · Onboarding -->
+
+<view class="onboarding">
+
+  <!-- 进度条 -->
+  <view class="progress-bar-wrap">
+    <view class="progress-track">
+      <view class="progress-fill" style="width:{{progressPct}}%"></view>
+    </view>
+    <text class="progress-label">{{stepLabel}}</text>
+  </view>
+
+  <!-- 标题 -->
+  <view class="ob-title-zone">
+    <view class="wavy-line-inline"></view>
+    <text class="ob-title">入境检查</text>
+    <view class="wavy-line-inline"></view>
+  </view>
+
+  <!-- Step 1: 词汇摸底 -->
+  <view class="step-zone">
+    <view class="step-head">
+      <text class="step-tag">Step 1</text>
+      <text class="step-desc">哪些词你认识？</text>
+    </view>
+
+    <!-- 双列词卡 -->
+    <view class="word-grid">
+      <view class="word-card {{item.state === 'known' ? 'word-known' : item.state === 'unsure' ? 'word-unsure' : 'word-unknown'}}"
+            wx:for="{{words}}" wx:key="en"
+            data-idx="{{index}}" bindtap="onTapWord">
+        <!-- 状态圆 -->
+        <view class="word-check word-check-done" wx:if="{{item.state === 'known'}}">
+          <text class="check-icon-sm">✓</text>
+        </view>
+        <view class="word-check word-check-unsure" wx:elif="{{item.state === 'unsure'}}">
+          <text class="unsure-icon">?</text>
+        </view>
+        <view class="word-check word-check-empty" wx:else></view>
+        <!-- 词 -->
+        <view class="word-info">
+          <text class="word-en">{{item.en}}</text>
+          <text class="word-zh">{{item.zh}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="word-stats">本页 {{words.length}} 词 · 已勾 {{knownCount}} · 不确定 {{unsureCount}}</text>
+  </view>
+
+  <!-- 撕纸分隔线 -->
+  <view class="torn-line"></view>
+
+  <!-- Step 2: 自我介绍录音 -->
+  <view class="step-zone">
+    <view class="step-head">
+      <text class="step-tag">Step 2</text>
+      <text class="step-desc">用英语介绍一下自己</text>
+    </view>
+
+    <view class="rec-card">
+      <view class="rec-instruction">用英语 <text class="rec-bold">30 秒</text> 介绍下你自己</view>
+      <view class="rec-template">
+        <text>Hi, my name is...</text>
+        <text>I work as...</text>
+        <text>I'm here because...</text>
+      </view>
+      <view class="rec-wave-row">
+        <view class="rec-wave-bars">
+          <view class="wave-bar-sm" wx:for="{{20}}" wx:key="*this"
+                style="height:{{6 + (index * 7) % 22}}rpx"></view>
+        </view>
+        <text class="rec-timer">{{recordTime}} / 00:30</text>
+      </view>
+      <view class="rec-btn-wrap">
+        <view class="rec-btn {{recording ? 'rec-btn-active' : ''}}" bindtap="onTapRecord">
+          <text class="rec-btn-icon">{{recording ? '■' : '⏺'}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="rec-note">录音会进入档案，不评分，只归位</text>
+  </view>
+
+  <!-- 录音反馈 -->
+  <view class="feedback-section" wx:if="{{showFeedback}}">
+    <view class="feedback-stamp">
+      <text class="feedback-check">✓</text>
+    </view>
+    <text class="feedback-title">已归档</text>
+    <text class="feedback-sub">你的第一段英语录音 · 30秒</text>
+    <view class="feedback-wave">
+      <view class="fw-bar" wx:for="{{8}}" wx:key="*this" style="height:{{8 + (index * 7) % 18}}rpx"></view>
+    </view>
+    <view class="mira-bubble">
+      <text class="mira-bubble-text">"我把它收进了你的口袋本。这是你未来回顾自己旅程的第一块拼图。"</text>
+    </view>
+    <text class="feedback-hint">按下手账的第一页 →</text>
+  </view>
+
+  <!-- CTA -->
+  <view class="cta-zone" wx:if="{{!showFeedback}}">
+    <button class="cta" bindtap="onTapEnter">
+      <text class="cta-text">进入 Day 1</text>
+      <view class="cta-stamp">GO</view>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,379 @@
+/* subpkg-review/pages/profile/index.wxss */
+/* v4 定稿还原 · Profile · 邮戳墙+贴纸收藏 */
+
+@import "../../../styles/tokens.wxss";
+@import "../../../styles/animations.wxss";
+
+.profile {
+  min-height: 100vh;
+  padding: 144rpx 40rpx 180rpx;
+  background: var(--paper);
+}
+
+/* ─── 顶栏 ─── */
+.pf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.pf-title {
+  font-family: var(--ff-serif);
+  font-size: 40rpx;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.pf-settings {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+/* ─── 用户信息 ─── */
+.user-row {
+  display: flex;
+  gap: 28rpx;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.pf-avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  border: 4rpx dashed var(--olive);
+  background: var(--olive-07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+
+.pf-avatar-text {
+  font-family: var(--ff-script);
+  font-size: 64rpx;
+  color: var(--olive);
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.edit-icon {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.user-sub {
+  font-size: 24rpx;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.user-badge {
+  display: inline-flex;
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--terracotta);
+  background: var(--terracotta-12);
+  padding: 4rpx 16rpx;
+  border-radius: var(--r-pill);
+}
+
+/* ─── Section 头 ─── */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-count {
+  font-size: 22rpx;
+  color: var(--muted-3);
+}
+
+/* ─── 热力图 ─── */
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+  padding: 24rpx 28rpx;
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-4);
+  margin-bottom: 40rpx;
+}
+
+.hm-cell {
+  aspect-ratio: 1;
+  border-radius: 4rpx;
+}
+
+.hm-0 { background: var(--paper-deep); }
+.hm-1 { background: rgba(94, 115, 85, 0.15); }
+.hm-2 { background: rgba(94, 115, 85, 0.35); }
+.hm-3 { background: var(--olive); }
+
+/* ─── 邮戳墙 ─── */
+.stamp-wall {
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-4);
+  padding: 28rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.stamp {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-done {
+  border: 4rpx dashed var(--olive);
+  background: var(--olive-07);
+  animation: popCheck 0.4s ease-out both;
+}
+
+.stamp-boss {
+  border: 4rpx dashed var(--terracotta);
+  background: var(--terracotta-12);
+  position: relative;
+}
+
+.stamp-check-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-empty {
+  border: 2rpx dashed var(--line);
+  opacity: 0.4;
+}
+
+.stamp-day {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stamp-boss .stamp-day {
+  color: var(--terracotta);
+}
+
+.stamp-label {
+  font-size: 16rpx;
+  color: var(--muted);
+}
+
+.wall-footer {
+  width: 100%;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--muted-3);
+  margin-top: 8rpx;
+}
+
+/* ─── 贴纸收藏 ─── */
+.sticker-wall {
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-4);
+  padding: 28rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.sticker {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: var(--r-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticker:not(.sticker-locked) {
+  animation: unlockPop 0.5s ease-out both;
+}
+
+.sticker-terra {
+  background: var(--terracotta-12);
+  border: 2rpx solid rgba(196, 71, 28, 0.3);
+}
+
+.sticker-olive {
+  background: var(--olive-07);
+  border: 2rpx solid var(--olive-32);
+}
+
+.sticker-locked {
+  border: 2rpx dashed var(--line);
+  opacity: 0.35;
+}
+
+.sticker-name {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--ink);
+}
+
+.sticker-terra .sticker-name {
+  color: var(--terracotta);
+}
+
+.sticker-olive .sticker-name {
+  color: var(--olive);
+}
+
+.sticker-locked .sticker-name {
+  color: var(--muted-3);
+}
+
+/* ─── 成就印章 ─── */
+.badge-wall {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-bottom: 40rpx;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  animation: fadeSlideUp 0.5s ease-out both;
+}
+
+.badge:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.badge:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.badge:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.badge-circle {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.badge-inner-ring {
+  position: absolute;
+  inset: 12rpx;
+  border-radius: 50%;
+  border: 2rpx dashed;
+  opacity: 0.4;
+}
+
+.badge-olive .badge-inner-ring {
+  border-color: var(--olive);
+}
+
+.badge-terra .badge-inner-ring {
+  border-color: var(--terracotta);
+}
+
+.badge-olive {
+  background: var(--olive-07);
+  border: 4rpx dashed var(--olive);
+}
+
+.badge-terra {
+  background: var(--terracotta-12);
+  border: 4rpx dashed var(--terracotta);
+}
+
+.badge-icon {
+  font-size: 48rpx;
+}
+
+.badge-olive .badge-icon {
+  color: var(--olive);
+}
+
+.badge-terra .badge-icon {
+  color: var(--terracotta);
+}
+
+.badge-name {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+/* ─── 菜单 ─── */
+.pf-menu {
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-4);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+}
+
+.menu-label {
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: var(--muted);
+}

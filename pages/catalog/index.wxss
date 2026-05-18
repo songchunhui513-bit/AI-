@@ -1,0 +1,373 @@
+/* pages/catalog/index.wxss */
+/* 60天旅程目录页 · 手绘日记风 */
+
+@import "../../styles/tokens.wxss";
+
+.catalog-page {
+  min-height: 100vh;
+  background: var(--paper);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 笔记本横线纹 */
+.catalog-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--ink) 0,
+    var(--ink) 1px,
+    transparent 1px,
+    transparent 56rpx
+  );
+  z-index: 0;
+}
+
+/* ─── 顶部导航 ─── */
+.catalog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 120rpx 40rpx 20rpx;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.header-left {
+  width: 80rpx;
+}
+
+.back-arrow {
+  font-size: 36rpx;
+  color: var(--ink);
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.header-title {
+  font-family: var(--ff-serif);
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+}
+
+.header-sub {
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  color: var(--terracotta);
+}
+
+.header-right {
+  width: 80rpx;
+}
+
+/* ─── 进度条 ─── */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 0 40rpx 24rpx;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6rpx;
+  background: var(--line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--olive), var(--olive-light));
+  border-radius: var(--r-pill);
+  transition: width 0.6s var(--ease-paper);
+}
+
+.progress-text {
+  font-family: var(--ff-script);
+  font-size: 28rpx;
+  color: var(--terracotta);
+  font-weight: 600;
+  min-width: 64rpx;
+  text-align: right;
+}
+
+/* ─── 滚动区域 ─── */
+.catalog-scroll {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.catalog-content {
+  padding: 20rpx 40rpx 200rpx;
+  position: relative;
+}
+
+/* 路径线 */
+.catalog-content::before {
+  content: '';
+  position: absolute;
+  left: 76rpx;
+  top: 0;
+  bottom: 160rpx;
+  width: 2rpx;
+  border-left: 2rpx dashed rgba(30, 27, 22, 0.12);
+}
+
+/* ─── 起点/终点标记 ─── */
+.path-start,
+.path-end {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  padding-left: 56rpx;
+}
+
+.path-end {
+  margin-top: 24rpx;
+}
+
+.path-start-dot,
+.path-end-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.path-end-dot {
+  background: var(--olive);
+}
+
+.path-start-label,
+.path-end-label {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+/* ─── Unit 分隔标签 ─── */
+.unit-label {
+  display: inline-flex;
+  margin: 28rpx 0 16rpx 56rpx;
+  padding: 8rpx 24rpx;
+  border: 2rpx dashed var(--line-card);
+  border-radius: var(--r-pill);
+  transform: rotate(-1deg);
+  background: var(--paper-warm);
+}
+
+.unit-name {
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  color: var(--terracotta);
+}
+
+/* ─── Day 卡片 ─── */
+.day-card {
+  position: relative;
+  background: #fff;
+  border-radius: var(--r-4);
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  transition: all 0.2s;
+}
+
+.day-card-done {
+  opacity: 0.7;
+}
+
+.day-card-current {
+  border: 3rpx solid var(--terracotta);
+  box-shadow: 0 4rpx 20rpx rgba(196, 71, 28, 0.12);
+}
+
+.day-card-locked {
+  opacity: 0.45;
+  background: var(--paper-warm);
+}
+
+.day-left {
+  margin-right: 60rpx;
+  transform: rotate(-0.5deg);
+}
+
+.day-right {
+  margin-left: 60rpx;
+  transform: rotate(0.5deg);
+}
+
+.day-card-current.day-left {
+  transform: rotate(-1deg);
+}
+
+.day-card-current.day-right {
+  transform: rotate(1deg);
+}
+
+/* 路径节点 */
+.path-node {
+  position: absolute;
+  left: -50rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.node-done {
+  background: var(--olive);
+}
+
+.node-current {
+  background: var(--terracotta);
+  box-shadow: 0 0 0 6rpx rgba(196, 71, 28, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.node-locked {
+  border: 3rpx dashed var(--muted-3);
+  background: transparent;
+}
+
+/* 天数编号 */
+.day-num {
+  font-family: var(--ff-script);
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--terracotta);
+  min-width: 48rpx;
+  line-height: 1;
+}
+
+.day-card-done .day-num {
+  color: var(--olive);
+}
+
+.day-card-locked .day-num {
+  color: var(--muted-3);
+}
+
+/* 卡片内容 */
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-title {
+  font-family: var(--ff-serif);
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  display: block;
+}
+
+.day-card-done .day-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.day-card-locked .day-title {
+  color: var(--muted-2);
+}
+
+.day-subtitle {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.day-card-locked .day-subtitle {
+  color: var(--muted-3);
+}
+
+/* 状态图标 */
+.status-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: var(--olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-check {
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.status-lock {
+  background: transparent;
+  border: 2rpx dashed var(--muted-3);
+}
+
+.icon-lock {
+  font-size: 20rpx;
+  color: var(--muted-3);
+}
+
+/* ─── 底部CTA ─── */
+.catalog-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 40rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--paper) 70%, transparent);
+  z-index: 10;
+}
+
+.btn-continue {
+  width: 100%;
+  padding: 28rpx 0;
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 28rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  box-shadow: 0 6rpx 20rpx rgba(196, 71, 28, 0.3);
+  line-height: 1;
+}
+
+.btn-continue::after {
+  border: none;
+}
+
+.btn-continue:active {
+  transform: scale(0.97);
+}

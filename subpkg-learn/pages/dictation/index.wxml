@@ -1,0 +1,173 @@
+<!--subpkg-learn/pages/dictation/index.wxml-->
+<!-- v4 定稿还原 · 听写 · Dictation -->
+
+<view class="page">
+
+  <!-- 顶栏 -->
+  <view class="header">
+    <view class="header-left" bindtap="onTapBack">
+      <text class="header-arrow">←</text>
+      <text class="header-title">听写 · 偷听阿姨打电话</text>
+    </view>
+    <text class="header-meta">场景 3/6 · 7 min</text>
+  </view>
+
+  <!-- 场景描述 -->
+  <view class="scene-desc">
+    <text>UA888 · 24A · 第 8 小时</text>
+    <text>邻座阿姨在打电话给Linda。Leo带着耳机，听到阿姨说一口流利的英语——这对他来说也是听力练习。</text>
+  </view>
+
+  <!-- 句子编号 -->
+  <view class="sentence-counter">
+    <view class="counter-left">
+      <text class="counter-num">{{currentIndex + 1}}</text>
+      <text class="counter-total"> / {{sentences.length}} 句</text>
+    </view>
+    <text class="counter-label">FIRST CALL · 阿姨打给Linda</text>
+  </view>
+
+  <!-- 置顶音频区 -->
+  <view class="sticky-player">
+    <!-- 音频播放条 -->
+    <view class="audio-bar">
+      <!-- 加载中：显示圆点动画 -->
+      <block wx:if="{{sentences[currentIndex].loadingAudio}}">
+        <view class="play-btn playing">
+          <text class="play-icon">●</text>
+        </view>
+      </block>
+      <!-- 正常播放 -->
+      <block wx:else>
+        <view class="play-btn {{playing ? 'playing' : ''}}" bindtap="onTapPlay">
+          <text class="play-icon">{{playing ? '■' : '▶'}}</text>
+        </view>
+      </block>
+      <view class="wave-bar">
+        <view wx:for="{{waveData}}" wx:key="*this" class="wave-col {{index < 5 ? 'active' : ''}}" style="height:{{item}}rpx"></view>
+      </view>
+      <text class="audio-time">00:05</text>
+    </view>
+
+    <!-- 语速控制 -->
+    <view class="rate-bar">
+      <text class="rate-label">语速：</text>
+      <view class="rate-options">
+        <view class="rate-item {{playbackRate === 0.5 ? 'rate-active' : ''}}" bindtap="onRateChange" data-rate="0.5">
+          <view class="rate-dot"></view>
+          <text>0.5x</text>
+        </view>
+        <view class="rate-item {{playbackRate === 0.75 ? 'rate-active' : ''}}" bindtap="onRateChange" data-rate="0.75">
+          <view class="rate-dot"></view>
+          <text>0.75x</text>
+        </view>
+        <view class="rate-item {{playbackRate === 1.0 ? 'rate-active' : ''}}" bindtap="onRateChange" data-rate="1.0">
+          <view class="rate-dot"></view>
+          <text>1x</text>
+        </view>
+      </view>
+      <view class="loop-toggle {{looping ? 'loop-active' : ''}}" bindtap="onToggleLoop">
+        <text class="loop-icon">↻</text><text> 循环听</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标题 + 手绘线 -->
+  <view class="section-title">
+    <text class="title-text">听一句，补一句</text>
+    <view class="wavy-title-line"></view>
+    <text class="title-hint">每句只播放一次，听完在横线上写出听到的内容</text>
+  </view>
+
+  <!-- 意群列表 -->
+  <view class="sentence-list">
+    <view wx:for="{{sentences}}" wx:key="id"
+          class="sentence-item {{item.submitted && item.passed ? 'sentence-pass' : index === currentIndex ? 'sentence-current' : 'sentence-pending'}}"
+          data-index="{{index}}" bindtap="onTapSentence">
+
+      <!-- 状态图标 -->
+      <view class="status-icon">
+        <block wx:if="{{item.submitted && item.passed}}">
+          <view class="icon-check-wrap">
+            <text class="icon-check">✓</text>
+          </view>
+        </block>
+        <block wx:elif="{{index === currentIndex && !item.submitted}}">
+          <view class="icon-current-wrap">
+            <text class="icon-current">!</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="icon-pending"></view>
+        </block>
+      </view>
+
+      <!-- 句子内容 -->
+      <view class="sentence-body">
+        <text class="sentence-en {{item.submitted ? '' : (index === currentIndex ? '' : 'sentence-mask')}}">
+          {{item.submitted ? '"' + item.english + '"' : (index === currentIndex ? '"' + item.english + '"' : '····················')}}
+        </text>
+
+        <!-- 当前句输入区 -->
+        <block wx:if="{{index === currentIndex && !item.submitted}}">
+          <view class="input-row">
+            <input
+              class="sentence-input"
+              placeholder="填写听到的内容"
+              value="{{inputValue}}"
+              bindinput="onInputChange"
+              confirm-type="done"
+              bindconfirm="onSubmit"
+            />
+            <text class="input-hint">← 写这里</text>
+          </view>
+          <!-- 单词标签 -->
+          <view class="word-tags" wx:if="{{item.wordTags.length}}">
+            <text class="word-tags-hint">点击下方单词填入</text>
+            <view class="word-tags-list">
+              <view wx:for="{{item.wordTags}}" wx:for-item="word" wx:for-index="widx" wx:key="widx"
+                    class="word-tag {{item.usedWordTags[widx] ? 'word-tag-used' : ''}}"
+                    data-word-index="{{widx}}" bindtap="onTapWordTag">
+                {{word}}
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 已提交评分 -->
+        <block wx:if="{{item.submitted}}">
+          <view class="group-tags" wx:if="{{item.groups && item.groups.length}}">
+            <view wx:for="{{item.groups}}" wx:for-item="g" wx:key="group"
+                  class="group-tag {{g.ok ? 'tag-ok' : 'tag-wrong'}}">
+              {{g.ok ? '✓' : '✗'}} {{g.group}}
+            </view>
+          </view>
+          <view wx:if="{{!item.passed}}" class="correct-row">
+            <view class="correct-btn" data-index="{{index}}" bindtap="onTapCorrect">修改</view>
+          </view>
+        </block>
+
+        <!-- 中文翻译（提交后解锁） -->
+        <text wx:if="{{item.submitted}}" class="sentence-zh">{{item.chinese}}</text>
+      </view>
+
+      <!-- 当前句标签 -->
+      <view wx:if="{{index === currentIndex && !item.submitted}}" class="current-badge">当前</view>
+    </view>
+  </view>
+
+  <!-- Mira 反馈便签 -->
+  <view class="mira-tip" wx:if="{{miraTip}}">
+    <text class="mira-name">Mira:</text>
+    <view class="mira-body">
+      <text class="mira-text">{{miraTip}}</text>
+      <text class="mira-sub" wx:if="{{miraTip.indexOf('连读') !== -1}}">提示：连读的时候，d 和 b 会连在一起</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-actions">
+    <button class="btn-secondary" bindtap="onTapPlay">↻ 再听一遍</button>
+    <button class="btn-primary {{allDone ? '' : 'btn-disabled'}}" bindtap="onTapContinue">继续 · 咖啡时间 →</button>
+  </view>
+</view>

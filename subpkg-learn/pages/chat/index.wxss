@@ -1,0 +1,427 @@
+/* subpkg-learn/pages/chat/index.wxss */
+/* v4 定稿还原 · 对话 · Chat */
+
+@import "../../../styles/tokens.wxss";
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--paper);
+  position: relative;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: repeating-linear-gradient(
+    180deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 56rpx
+  );
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 720rpx 560rpx at 90% 8%, rgba(196, 71, 28, 0.04), transparent 60%),
+    radial-gradient(ellipse 640rpx 560rpx at 8% 100%, rgba(94, 115, 85, 0.05), transparent 60%);
+}
+
+/* ─── 航空信头 ─── */
+.airmail-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 144rpx 32rpx 16rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.airmail-stripes {
+  display: flex;
+  height: 32rpx;
+  border-radius: 4rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.stripe-terra {
+  width: 14rpx;
+  height: 100%;
+  background: rgba(196, 71, 28, 0.25);
+}
+
+.stripe-olive {
+  width: 14rpx;
+  height: 100%;
+  background: rgba(94, 115, 85, 0.15);
+}
+
+.mira-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-deep));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 6rpx rgba(196, 71, 28, 0.15);
+}
+
+.mira-avatar-text {
+  font-family: var(--ff-script);
+  font-size: 32rpx;
+  color: #FAF7F2;
+}
+
+.mira-info {
+  flex: 1;
+}
+
+.mira-name {
+  font-family: var(--ff-script);
+  font-size: 32rpx;
+  color: var(--ink);
+  display: block;
+}
+
+.mira-online {
+  display: inline-block;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--olive);
+  vertical-align: middle;
+  margin-left: 8rpx;
+}
+
+.mira-sub {
+  font-size: 20rpx;
+  color: var(--muted-3);
+  display: block;
+}
+
+.scene-num {
+  font-family: var(--ff-serif);
+  font-size: 22rpx;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ─── 撕纸分隔 ─── */
+.header-divider {
+  height: 2rpx;
+  margin: 0 32rpx;
+  background: repeating-linear-gradient(
+    90deg, var(--line) 0, var(--line) 10rpx, transparent 10rpx, transparent 18rpx
+  );
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── 任务卡 ─── */
+.task-card {
+  margin: 20rpx 32rpx;
+  padding: 20rpx 24rpx;
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-4);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.task-fold {
+  position: absolute;
+  top: -12rpx;
+  right: 40rpx;
+  width: 60rpx;
+  height: 24rpx;
+  background: rgba(196, 71, 28, 0.12);
+  border-radius: 4rpx;
+  transform: rotate(4deg);
+}
+
+.task-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.task-badge {
+  font-family: var(--ff-script);
+  font-size: 20rpx;
+  color: var(--terracotta);
+  letter-spacing: 2rpx;
+}
+
+.task-scene-label {
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  color: var(--terracotta);
+  font-style: italic;
+}
+
+.task-context {
+  font-size: 24rpx;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.task-desc {
+  font-size: 26rpx;
+  color: var(--ink-3);
+  line-height: 1.5;
+  display: block;
+}
+
+/* ─── 消息列表 ─── */
+.message-list {
+  flex: 1;
+  padding: 0 24rpx;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.msg-mira {
+  flex-direction: row;
+}
+
+.msg-user {
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.msg-avatar.mira {
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-deep));
+}
+
+.msg-avatar.user {
+  background: var(--paper-deep);
+}
+
+.msg-avatar text {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+}
+
+.msg-avatar.mira text {
+  color: #FAF7F2;
+}
+
+.msg-avatar.user text {
+  color: var(--muted);
+}
+
+.msg-bubble {
+  max-width: 78%;
+  padding: 18rpx 24rpx;
+  border-radius: var(--r-5);
+}
+
+.msg-mira .msg-bubble {
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: 6rpx var(--r-5) var(--r-5) var(--r-5);
+}
+
+.msg-user .msg-bubble {
+  background: var(--ink);
+  border: none;
+  border-radius: var(--r-5) 6rpx var(--r-5) var(--r-5);
+}
+
+.msg-user .msg-content {
+  color: var(--paper);
+}
+
+.msg-user .msg-zh {
+  color: rgba(250, 247, 242, 0.6);
+}
+
+.msg-content {
+  font-family: var(--ff-italic);
+  font-size: 28rpx;
+  color: var(--ink-3);
+  line-height: 1.5;
+  font-style: italic;
+  display: block;
+}
+
+.msg-zh {
+  display: block;
+  font-size: 20rpx;
+  color: var(--muted-3);
+  margin-top: 8rpx;
+}
+
+/* ─── Recast ─── */
+.recast-box {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: var(--terracotta-06);
+  border-radius: var(--r-2);
+  border-left: 4rpx solid rgba(196, 71, 28, 0.4);
+}
+
+.recast-label {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--terracotta);
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.recast-text {
+  font-family: var(--ff-italic);
+  font-size: 24rpx;
+  color: var(--ink-3);
+  font-style: italic;
+  display: block;
+}
+
+/* ─── 加载动画 ─── */
+.loading-bubble {
+  display: flex;
+  gap: 4rpx;
+  padding: 24rpx 32rpx;
+}
+
+.dot {
+  animation: blink 1.4s infinite both;
+  font-size: 32rpx;
+  color: var(--muted);
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-10rpx); }
+}
+
+/* ─── 提示卡 ─── */
+.hint-card {
+  background: linear-gradient(180deg, rgba(252, 243, 221, 0.8), rgba(250, 243, 225, 0.5));
+  border-left: 5rpx solid rgba(196, 71, 28, 0.45);
+  border-radius: 0 var(--r-4) var(--r-4) 0;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.hint-label {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--terracotta);
+  margin-bottom: 6rpx;
+  display: block;
+}
+
+.hint-text {
+  font-family: var(--ff-italic);
+  font-size: 24rpx;
+  color: var(--ink-3);
+  font-style: italic;
+  line-height: 1.5;
+  display: block;
+}
+
+.hint-key {
+  color: var(--terracotta);
+  font-style: normal;
+}
+
+/* ─── 输入区 ─── */
+.input-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 16rpx 32rpx 32rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-pill);
+  padding: 22rpx 32rpx;
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.send-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 16rpx rgba(30, 27, 22, 0.15);
+}
+
+.send-icon {
+  width: 28rpx;
+  height: 28rpx;
+  display: block;
+}
+
+/* ─── 完成栏 ─── */
+.done-bar {
+  padding: 0 32rpx 32rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-next {
+  width: 100%;
+  padding: 28rpx 0;
+  background: var(--ink);
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: 1.6rpx;
+  box-shadow: var(--sh-cta);
+  line-height: 1;
+}
+
+.btn-next::after {
+  border: none;
+}

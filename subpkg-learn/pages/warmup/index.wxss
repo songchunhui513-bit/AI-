@@ -1,0 +1,235 @@
+/* subpkg-learn/pages/warmup/index.wxss */
+/* v4 定稿还原 · 暖场 · 课前预览 */
+
+@import "../../../styles/tokens.wxss";
+@import "../../../styles/animations.wxss";
+
+.page {
+  min-height: 100vh;
+  background: var(--paper);
+  padding: 144rpx 40rpx 180rpx;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: repeating-linear-gradient(
+    180deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 56rpx
+  );
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 720rpx 560rpx at 90% 8%, rgba(196, 71, 28, 0.04), transparent 60%),
+    radial-gradient(ellipse 640rpx 560rpx at 8% 100%, rgba(94, 115, 85, 0.05), transparent 60%);
+}
+
+/* ─── 顶栏 ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.header-arrow {
+  width: 32rpx;
+  height: 32rpx;
+  color: var(--ink);
+}
+
+.header-title {
+  font-family: var(--ff-script);
+  font-size: 26rpx;
+  color: var(--terracotta);
+  letter-spacing: 2rpx;
+}
+
+/* ─── 标题区 ─── */
+.section-title {
+  margin-bottom: 36rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.title-text {
+  font-family: var(--ff-serif);
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+}
+
+.title-line {
+  width: 240rpx;
+  height: 4rpx;
+  background: var(--terracotta);
+  opacity: 0.35;
+  margin-top: 8rpx;
+  border-radius: 2rpx;
+}
+
+.title-hint {
+  font-size: 20rpx;
+  color: var(--muted-2);
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* ─── Chunk 列表 ─── */
+.chunk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.chunk-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx 32rpx;
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-3);
+  animation: slideInRight 0.4s ease-out both;
+}
+
+.chunk-play {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  background: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: -8rpx;
+  box-shadow: 0 6rpx 20rpx rgba(196, 71, 28, 0.25);
+}
+
+.play-icon {
+  color: #fff;
+  font-size: 28rpx;
+}
+
+.play-icon.playing {
+  font-size: 24rpx;
+}
+
+.chunk-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4rpx;
+}
+
+.chunk-en {
+  font-family: var(--ff-italic), var(--ff-serif);
+  font-size: 30rpx;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.chunk-zh {
+  font-size: 24rpx;
+}
+
+/* ─── 空状态 ─── */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 80rpx 0;
+  position: relative;
+  z-index: 1;
+}
+
+.empty-text {
+  font-family: var(--ff-serif);
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.empty-sub {
+  font-size: 24rpx;
+}
+
+/* ─── 底部按钮 ─── */
+.footer-actions {
+  display: flex;
+  gap: 20rpx;
+  padding-top: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-secondary {
+  flex: 1;
+  padding: 26rpx 0;
+  background: transparent;
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 26rpx;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-primary {
+  flex: 1.4;
+  padding: 28rpx 0;
+  background: var(--ink);
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: 1.6rpx;
+  box-shadow: var(--sh-card);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.btn-primary::after {
+  border: none;
+}

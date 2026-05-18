@@ -1,0 +1,113 @@
+<!--subpkg-learn/pages/video/index.wxml-->
+<!-- v4 定稿还原 · 视听 · Storybook -->
+
+<view class="storybook">
+
+  <!-- 顶栏 -->
+  <view class="sb-header">
+    <view class="sb-header-left" bindtap="onTapBack">
+      <text class="sb-arrow">←</text>
+      <text class="sb-scene-label">{{sceneTitle}}</text>
+    </view>
+    <text class="sb-scene-num">{{sceneNum}}</text>
+  </view>
+
+  <!-- 机舱场景卡 -->
+  <view class="cabin-card">
+    <!-- 顶部光晕 -->
+    <view class="cabin-glow"></view>
+
+    <!-- 航班标签 -->
+    <view class="cabin-flight-row">
+      <text class="cabin-flight-label">UA888 · 24A</text>
+      <text class="cabin-flight-label">第 8 小时</text>
+    </view>
+
+    <!-- 叙事文本 -->
+    <text class="cabin-narrative">{{cabinNarrative}}</text>
+
+    <!-- 对话标签 -->
+    <view class="cabin-dialogue-tag">
+      <image class="icon-plane-sm" src="/images/icons/plane-terra.svg" mode="aspectFit" />
+      <text> 邻座对话 · 4轮</text>
+    </view>
+
+    <!-- 播放条 -->
+    <view class="cabin-playbar">
+      <view class="cabin-play-btn {{playing ? 'cabin-play-btn-active' : ''}}" bindtap="onTapPlay">
+        <text class="cabin-play-icon">{{playing ? '■' : '▶'}}</text>
+      </view>
+      <view class="cabin-wave-bars">
+        <view class="wave-bar {{index < wavePlayedCount ? 'wave-bar-played' : ''}}"
+              wx:for="{{waveBars}}" wx:key="*this"
+              style="height:{{barHeights[index]}}rpx; animation: {{playing ? 'wavePulse 0.8s ease-in-out ' + (index * 0.05) + 's infinite alternate' : 'none'}}"></view>
+      </view>
+      <text class="cabin-time">{{currentTime}} / {{totalTime}}</text>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="sb-progress">
+    <view class="sb-progress-fill" style="width:{{progressPct}}%"></view>
+  </view>
+
+  <!-- 语速控制 -->
+  <view class="speed-row">
+    <text class="speed-label">语速：</text>
+    <view class="speed-options">
+      <view class="speed-item" data-speed="{{0.5}}" bindtap="onTapSpeed">
+        <view class="speed-dot {{speed === 0.5 ? 'speed-dot-active' : ''}}"></view>
+        <text class="speed-text {{speed === 0.5 ? 'speed-text-active' : ''}}">0.5x</text>
+      </view>
+      <view class="speed-item" data-speed="{{0.75}}" bindtap="onTapSpeed">
+        <view class="speed-dot {{speed === 0.75 ? 'speed-dot-active' : ''}}"></view>
+        <text class="speed-text {{speed === 0.75 ? 'speed-text-active' : ''}}">0.75x</text>
+      </view>
+      <view class="speed-item" data-speed="{{1}}" bindtap="onTapSpeed">
+        <view class="speed-dot {{speed === 1 ? 'speed-dot-active' : ''}}"></view>
+        <text class="speed-text {{speed === 1 ? 'speed-text-active' : ''}}">1x</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对话区标签 -->
+  <text class="dialogue-section-tag">对话 · Scene 1 · 邻座搭话</text>
+
+  <!-- 对话列表 -->
+  <view class="dialogue-list">
+    <view class="dialogue-card"
+          wx:for="{{dialogues}}" wx:key="en"
+          data-idx="{{index}}" bindtap="onTapDialogue">
+
+      <!-- 头像 -->
+      <view class="avatar {{item.color === 'olive' ? 'avatar-olive' : 'avatar-terra'}}">
+        <text class="avatar-initial">{{item.initial}}</text>
+      </view>
+
+      <!-- 文本 -->
+      <view class="dialogue-text-zone">
+        <text class="dialogue-speaker {{item.color === 'olive' ? 'speaker-olive' : 'speaker-terra'}}">{{item.label}}</text>
+        <text class="dialogue-en">{{item.en}}</text>
+        <text class="dialogue-zh">{{item.zh}}</text>
+      </view>
+
+      <!-- 播放按钮 / 加载状态 -->
+      <block wx:if="{{item.loadingAudio}}">
+        <view class="dialogue-play dialogue-play-loading">
+          <view class="dialogue-loading-spinner"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="dialogue-play {{item.played ? 'dialogue-play-done' : ''}} {{playingIdx === index ? 'dialogue-play-active' : ''}}">
+          <text class="dialogue-play-icon">{{playingIdx === index ? '■' : '▶'}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="sb-actions">
+    <button class="btn-replay" bindtap="onTapReplay">再听一遍</button>
+    <button class="btn-next" bindtap="onTapContinue">继续 · 听写 →</button>
+  </view>
+</view>

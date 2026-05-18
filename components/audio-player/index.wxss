@@ -1,0 +1,28 @@
+@import "../../styles/tokens.wxss";
+
+.audio-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ap-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(196, 71, 28, 0.3);
+}
+
+.ap-playing {
+  background: var(--ink-3);
+}
+
+.ap-icon {
+  color: #fff;
+  font-size: 14px;
+  margin-left: 2px;
+}

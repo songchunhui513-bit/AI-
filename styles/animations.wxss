@@ -1,0 +1,91 @@
+/* v4 动画系统 */
+
+/* 入场：从下方淡入 */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(32rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 印章落入 */
+@keyframes stampIn {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.4); }
+  60% { transform: rotate(-3deg) scale(0.95); }
+  100% { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+
+/* 归档印章 */
+@keyframes archiveStamp {
+  from { opacity: 0; transform: rotate(-8deg) scale(1.5); }
+  to { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+
+/* 解锁弹出 */
+@keyframes unlockPop {
+  0% { transform: scale(0.8) rotate(-5deg); }
+  60% { transform: scale(1.08) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 锁定抖动 */
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8rpx); }
+  40% { transform: translateX(8rpx); }
+  60% { transform: translateX(-4rpx); }
+  80% { transform: translateX(4rpx); }
+}
+
+/* 勾选弹出 */
+@keyframes popCheck {
+  0% { transform: scale(0) rotate(-10deg); }
+  60% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(-2deg); }
+}
+
+/* 从右滑入 */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 数字递增（通过 CSS 无法实现真正的数字动画，但可以做视觉提示） */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 录音脉冲 */
+@keyframes recPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(196, 71, 28, 0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20rpx 8rpx rgba(196, 71, 28, 0.15); }
+}
+
+/* 波浪条静止 */
+@keyframes waveSettle {
+  from { opacity: 1; transform: scaleY(1.2); }
+  to { opacity: 0.5; transform: scaleY(1); }
+}
+
+/* 脉冲点 */
+@keyframes pulse {
+  0%, 80%, 100% { opacity: 0.4; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 按钮按下 */
+@keyframes btnPress {
+  from { transform: scale(1); }
+  to { transform: scale(0.96); }
+}
+
+/* 淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 波形跳动 */
+@keyframes wavePulse {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1.2); }
+}

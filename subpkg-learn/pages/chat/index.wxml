@@ -1,0 +1,102 @@
+h<!--subpkg-learn/pages/chat/index.wxml-->
+<!-- v4 定稿还原 · 对话 · Chat -->
+
+<view class="page">
+
+  <!-- 航空信头 -->
+  <view class="airmail-header">
+    <view class="airmail-stripes">
+      <view class="stripe-terra"></view>
+      <view class="stripe-olive"></view>
+      <view class="stripe-terra"></view>
+      <view class="stripe-olive"></view>
+    </view>
+    <view class="mira-avatar">
+      <text class="mira-avatar-text">M</text>
+    </view>
+    <view class="mira-info">
+      <text class="mira-name">Mira <text class="mira-online"></text></text>
+      <text class="mira-sub">AI英语老师 · 美籍华裔 · 572次对话</text>
+    </view>
+    <text class="scene-num" bindtap="onTapBack">场景 4/6</text>
+  </view>
+
+  <!-- 撕纸分隔 -->
+  <view class="header-divider"></view>
+
+  <!-- 任务卡 -->
+  <view class="task-card" wx:if="{{scenario}}">
+    <view class="task-fold"></view>
+    <view class="task-top-row">
+      <text class="task-badge">SCENE TASK</text>
+      <text class="task-scene-label">咖啡时间 · 落地旧金山</text>
+    </view>
+    <text class="task-context">Leo落地旧金山，转机厅咖啡馆。</text>
+    <text class="task-desc">{{scenario.task}}</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-into-view="msg-{{messages.length - 1}}">
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{index}}"
+      class="msg-row {{item.role === 'user' ? 'msg-user' : 'msg-mira'}}"
+    >
+      <!-- 头像 -->
+      <view class="msg-avatar {{item.role}}">
+        <text>{{item.role === 'mira' ? 'M' : 'L'}}</text>
+      </view>
+
+      <!-- 气泡 -->
+      <view class="msg-bubble">
+        <text class="msg-content">"{{item.content}}"</text>
+        <text class="msg-zh" wx:if="{{item.content_zh}}">{{item.content_zh}}</text>
+
+        <!-- Recast 纠错 -->
+        <view class="recast-box" wx:if="{{item.recast}}">
+          <text class="recast-label">Mira 悄悄说：</text>
+          <text class="recast-text">{{item.recast}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="msg-row msg-mira" wx:if="{{loading}}">
+      <view class="msg-avatar mira">
+        <text>M</text>
+      </view>
+      <view class="msg-bubble loading-bubble">
+        <text class="dot">.</text><text class="dot">.</text><text class="dot">.</text>
+      </view>
+    </view>
+
+    <!-- 提示卡 -->
+    <view class="hint-card" wx:if="{{!taskDone && messages.length > 2}}">
+      <text class="hint-label">提示 » 试试这样说：</text>
+      <text class="hint-text">"I'm here for a <text class="hint-key">six-month assignment</text>"</text>
+      <text class="hint-text">"I'm on a <text class="hint-key">business transfer</text>"</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入 -->
+  <view class="input-bar">
+    <input
+      class="chat-input"
+      placeholder="用英语回答 Mira..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="onSend"
+      disabled="{{loading || taskDone}}"
+    />
+    <view class="send-btn" bindtap="onSend">
+      <image class="send-icon" src="/images/icons/mic-white.svg" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- 完成按钮 -->
+  <view class="done-bar" wx:if="{{taskDone}}">
+    <button class="btn-next" bindtap="onTapContinue">继续 · 复述任务 →</button>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<!--pages/map/index.wxml-->
+<!-- v4 定稿还原 · 路线图 · Map -->
+
+<view class="map">
+
+  <view class="map-header">
+    <text class="map-subtitle">外派日记 · 第 1 集</text>
+    <text class="map-title">六十天的路线图</text>
+    <text class="map-compass">✦</text>
+    <text class="map-day-label">DAY {{currentDay}} / {{totalDays}}</text>
+  </view>
+
+  <view class="map-progress">
+    <view class="map-progress-fill" style="width:{{progressPct}}%"></view>
+  </view>
+
+  <!-- 60格点阵 -->
+  <view class="dot-grid">
+    <view wx:for="{{days}}" wx:key="n" class="dot-cell">
+      <view wx:if="{{item.type === 'current'}}" class="dot-current"><image class="dot-plane" src="/images/icons/plane-white.svg" mode="aspectFit" /></view>
+      <view wx:elif="{{item.type === 'boss'}}" class="dot-boss"></view>
+      <view wx:elif="{{item.type === 'done'}}" class="dot-done"></view>
+      <view wx:elif="{{item.type === 'near'}}" class="dot-near"></view>
+      <view wx:else class="dot-future"></view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item"><view class="legend-done"></view><text class="legend-text">已掌握</text></view>
+    <view class="legend-item"><view class="legend-current"></view><text class="legend-text">我现在</text></view>
+    <view class="legend-item"><view class="legend-future"></view><text class="legend-text">未来</text></view>
+    <view class="legend-item"><view class="legend-boss"></view><text class="legend-text">Boss关</text></view>
+  </view>
+
+  <!-- 里程碑 -->
+  <view class="milestones">
+    <view class="milestone" wx:for="{{milestones}}" wx:key="unit">
+      <text class="milestone-unit">{{item.unit}}</text>
+      <text class="milestone-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 里程碑卡片 -->
+  <view class="milestone-card">
+    <view class="ms-tape"></view>
+    <view class="ms-tag">
+      <image class="icon-plane-sm" src="/images/icons/plane-terra.svg" mode="aspectFit" />
+      <text> 起飞</text>
+    </view>
+    <text class="ms-body">第一天，你从"Excuse me"开始，到能听懂登机广播。不完美，但能用了。</text>
+  </view>
+
+  <!-- 下一步提示 -->
+  <view class="next-step">
+    <view class="next-dot">→</view>
+    <view class="next-info">
+      <text class="next-title">下一步：Day 5 · Boss关</text>
+      <text class="next-sub">第一次完整场景对话</text>
+    </view>
+  </view>
+</view>

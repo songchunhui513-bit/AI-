@@ -1,0 +1,254 @@
+/* pages/day-transition/index.wxss */
+/* 学习页转场动画 · JS 飞机 + CSS 淡入 · 纯 view 零 SVG */
+
+@import "../../styles/tokens.wxss";
+
+.transition-page {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 笔记本横线纹 */
+.transition-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--ink) 0,
+    var(--ink) 1px,
+    transparent 1px,
+    transparent 56rpx
+  );
+  z-index: 0;
+}
+
+/* ─── 动画关键帧 ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) rotate(-24deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-18deg) scale(1);
+  }
+}
+
+/* ─── 飞行虚线路径 ─── */
+.flight-line {
+  position: absolute;
+  left: 50%;
+  top: 180rpx;
+  bottom: 220rpx;
+  width: 0;
+  border-left: 2rpx dashed var(--ink);
+  opacity: 0.15;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* ─── 起点 / 终点圆点 ─── */
+.path-dot {
+  position: absolute;
+  left: 50%;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.path-dot-start {
+  bottom: 220rpx;
+  animation-delay: 0.2s;
+}
+
+.path-dot-end {
+  top: 200rpx;
+  animation-delay: 0.4s;
+}
+
+/* ─── 飞机容器 ─── */
+.plane {
+  position: absolute;
+  width: 40rpx;
+  height: 52rpx;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.plane-show {
+  opacity: 0.9;
+}
+
+/* 机身 — 细长菱形 */
+.plane-fuselage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8rpx;
+  height: 52rpx;
+  background: var(--ink);
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 100%, 50% 90%, 0% 100%);
+  opacity: 0.8;
+}
+
+/* 左翼 */
+.plane-wing-l {
+  position: absolute;
+  left: 0;
+  top: 22rpx;
+  width: 18rpx;
+  height: 20rpx;
+  background: var(--ink);
+  clip-path: polygon(100% 0%, 100% 100%, 0% 60%);
+  opacity: 0.6;
+}
+
+/* 右翼 */
+.plane-wing-r {
+  position: absolute;
+  right: 0;
+  top: 22rpx;
+  width: 18rpx;
+  height: 20rpx;
+  background: var(--ink);
+  clip-path: polygon(0% 0%, 100% 60%, 0% 100%);
+  opacity: 0.6;
+}
+
+/* 尾翼 */
+.plane-tail {
+  position: absolute;
+  left: 50%;
+  bottom: 2rpx;
+  width: 16rpx;
+  height: 10rpx;
+  background: var(--ink);
+  transform: translateX(-50%);
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  opacity: 0.5;
+}
+
+/* ─── 起点 / 终点标签 ─── */
+.label-pek,
+.label-sfo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  color: var(--ink);
+  z-index: 2;
+  letter-spacing: 2rpx;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.label-pek {
+  bottom: 220rpx;
+  animation-delay: 0.6s;
+}
+
+.label-sfo {
+  top: 200rpx;
+  animation-delay: 0.8s;
+}
+
+/* ─── 中心文字 ─── */
+.center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  z-index: 2;
+}
+
+.day-num {
+  font-family: var(--ff-script);
+  font-size: 72rpx;
+  font-weight: 600;
+  color: var(--terracotta);
+  letter-spacing: 2rpx;
+  line-height: 1;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.unit-name {
+  font-family: var(--ff-serif);
+  font-size: 24rpx;
+  color: var(--ink);
+  font-style: italic;
+  letter-spacing: 1rpx;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+  animation-delay: 1s;
+}
+
+/* ─── START 印章 ─── */
+.start-stamp {
+  position: absolute;
+  right: 60rpx;
+  bottom: 160rpx;
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 0;
+  animation: stampIn 0.6s ease-out forwards;
+  animation-delay: 2.5s;
+}
+
+.stamp-circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3rpx dashed var(--terracotta);
+  opacity: 0.5;
+}
+
+.stamp-text {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  color: var(--terracotta);
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+/* ─── 淡出 ─── */
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}

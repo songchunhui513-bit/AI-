@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "audio-player": "../../../components/audio-player/index"
+  }
+}

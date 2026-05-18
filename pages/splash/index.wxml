@@ -1,0 +1,55 @@
+<!--pages/splash/index.wxml-->
+<!-- v4 定稿还原 · 护照封面 · Splash -->
+
+<view class="splash">
+
+  <!-- 径向光晕 -->
+  <view class="splash-glow"></view>
+
+  <!-- 内容区 -->
+  <view class="splash-content">
+
+    <!-- 金色国徽圆 -->
+    <view class="passport-stamp">
+      <view class="stamp-ring"></view>
+      <text class="stamp-star">★</text>
+    </view>
+
+    <text class="stamp-label">PASSPORT</text>
+    <text class="stamp-sub">中华人民共和国</text>
+
+    <!-- 装饰横线 -->
+    <view class="gold-line"></view>
+
+    <text class="brand-script">外派日记</text>
+    <text class="brand-title">60天学会英语</text>
+    <text class="brand-en">Sixty Days to Speak</text>
+
+    <!-- 护照数据卡 -->
+    <view class="passport-data">
+      <view class="passport-row">
+        <text class="passport-label">TYPE / NAME</text>
+        <text class="passport-label">COUNTRY</text>
+      </view>
+      <view class="passport-row">
+        <text class="passport-value">LEO / 林</text>
+        <text class="passport-value">CHN</text>
+      </view>
+      <text class="passport-no">No. 000-001 · 从 PEK 开始</text>
+    </view>
+
+    <!-- 机读区 -->
+    <view class="machine-zone">
+      <view class="machine-bar" wx:for="{{50}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 名言 -->
+    <view class="quote-zone">
+      <text class="quote-text">「语言不是习得的，是被逼出来的。</text>
+      <text class="quote-text">——从输入到输出的真实训练」</text>
+    </view>
+
+    <!-- CTA -->
+    <button class="splash-cta" bindtap="onTapStart" bindlongpress="onLongPressStart">出发 · DAY ONE</button>
+  </view>
+</view>

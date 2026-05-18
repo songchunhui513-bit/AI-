@@ -1,0 +1,84 @@
+<!--subpkg-learn/pages/shadow/index.wxml-->
+<!-- v4 定稿还原 · 复述 · Retell -->
+
+<view class="page">
+
+  <!-- 顶栏 -->
+  <view class="header">
+    <view class="header-left" bindtap="onTapBack">
+      <text class="header-arrow">←</text>
+      <text class="header-title">复述 · 登机广播</text>
+    </view>
+    <text class="header-meta">场景 5/6 · 6 min</text>
+  </view>
+
+  <!-- 登机广播明信片 -->
+  <view class="postcard" wx:if="{{sentences.length > 0}}">
+    <view class="postcard-fold"></view>
+    <view class="postcard-label">
+      <image class="icon-plane-sm" src="/images/icons/plane-terra.svg" mode="aspectFit" />
+      <text> UA888 登机广播 · SFO 转机</text>
+    </view>
+    <text class="postcard-quote">"{{sentences[currentIndex].english}}"</text>
+    <text class="postcard-context">{{sentences[currentIndex].chinese}}</text>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-track">
+    <view class="progress-fill" style="width:{{((currentIndex + 1) / sentences.length) * 100}}%"></view>
+  </view>
+
+  <!-- 录音区 -->
+  <view class="record-area">
+    <text class="record-hint">跟读 · 练习节奏和连读</text>
+    <view class="record-btn {{recording ? 'recording' : ''}}" bindtap="onTapRecord">
+      <image class="record-icon" src="/images/icons/mic-white.svg" mode="aspectFit" />
+      <view wx:if="{{recording}}" class="record-pulse"></view>
+      <view wx:if="{{recording}}" class="record-pulse delay"></view>
+    </view>
+    <text class="record-status">{{recording ? '录音中，点击结束' : '点击开始录音，然后复述句子'}}</text>
+  </view>
+
+  <!-- 三维评分 -->
+  <view class="scores-section" wx:if="{{sentences[currentIndex].recorded}}">
+    <view class="score-row">
+      <text class="score-name">流利度</text>
+      <text class="score-num olive">{{sentences[currentIndex].scores.fluency}}</text>
+    </view>
+    <view class="score-bar-bg">
+      <view class="score-bar-fill olive-fill" style="width:{{sentences[currentIndex].scores.fluency}}%"></view>
+    </view>
+    <text class="score-desc">停顿自然，节奏舒适</text>
+
+    <view class="score-row">
+      <text class="score-name">节奏</text>
+      <text class="score-num terra">{{sentences[currentIndex].scores.accuracy}}</text>
+    </view>
+    <view class="score-bar-bg">
+      <view class="score-bar-fill terra-fill" style="width:{{sentences[currentIndex].scores.accuracy}}%"></view>
+    </view>
+    <text class="score-desc">关键词汇全部命中</text>
+
+    <view class="score-row">
+      <text class="score-name">完整度</text>
+      <text class="score-num olive">{{sentences[currentIndex].scores.completeness}}</text>
+    </view>
+    <view class="score-bar-bg">
+      <view class="score-bar-fill olive-fill" style="width:{{sentences[currentIndex].scores.completeness}}%"></view>
+    </view>
+    <text class="score-desc">故事要素无遗漏</text>
+  </view>
+
+  <!-- Mira 建议 -->
+  <view class="mira-advice" wx:if="{{sentences[currentIndex].recorded}}">
+    <text class="advice-label">MIRA 建议</text>
+    <text class="advice-text">"试着把每个意群之间的停顿缩短一点，让句子听起来更连贯。"</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-actions">
+    <button class="btn-secondary" bindtap="onTapPlay">▶ 再听一遍</button>
+    <button class="btn-secondary" bindtap="onTapNext" wx:if="{{currentIndex < sentences.length - 1}}">下一句</button>
+    <button class="btn-primary {{allDone ? '' : 'btn-disabled'}}" bindtap="onTapContinue">继续 · 口袋本 →</button>
+  </view>
+</view>

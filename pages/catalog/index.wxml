@@ -1,0 +1,88 @@
+<!-- pages/catalog/index.wxml -->
+<!-- 60天旅程目录页 · 手绘日记风故事地图 -->
+
+<view class="catalog-page">
+
+  <!-- 顶部导航 -->
+  <view class="catalog-header">
+    <view class="header-left" bindtap="onTapBack">
+      <text class="back-arrow">←</text>
+    </view>
+    <view class="header-center">
+      <text class="header-title">60天旅程</text>
+      <text class="header-sub">A 60-Day Story</text>
+    </view>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-wrap">
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressPct}}%"></view>
+    </view>
+    <text class="progress-text">{{doneCount}}/60</text>
+  </view>
+
+  <!-- 滚动区域 -->
+  <scroll-view class="catalog-scroll" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation enhanced show-scrollbar="{{false}}">
+    <view class="catalog-content">
+
+      <!-- 起点标记 -->
+      <view class="path-start">
+        <view class="path-start-dot"></view>
+        <text class="path-start-label">从这里开始</text>
+      </view>
+
+      <!-- 60天卡片列表 -->
+      <block wx:for="{{days}}" wx:key="day">
+
+        <!-- Unit 分隔标签（每6天第一天前显示） -->
+        <view wx:if="{{item.day % 6 === 1}}" class="unit-label">
+          <text class="unit-name">{{units[(item.day - 1) / 6].name}}</text>
+        </view>
+
+        <!-- Day 卡片 -->
+        <view
+          class="day-card day-card-{{item.status}} {{item.day % 2 === 1 ? 'day-left' : 'day-right'}}"
+          id="day-{{item.day}}"
+          data-day="{{item.day}}"
+          bindtap="onTapDay"
+        >
+          <!-- 路径节点 -->
+          <view class="path-node node-{{item.status}}"></view>
+
+          <!-- 天数编号 -->
+          <text class="day-num">{{item.day}}</text>
+
+          <!-- 卡片内容 -->
+          <view class="card-body">
+            <text class="day-title">{{item.title}}</text>
+            <text class="day-subtitle">{{item.subtitle}}</text>
+          </view>
+
+          <!-- 状态图标 -->
+          <view class="status-icon" wx:if="{{item.status === 'done'}}">
+            <text class="icon-check">✓</text>
+          </view>
+          <view class="status-icon status-lock" wx:if="{{item.status === 'locked'}}">
+            <text class="icon-lock">⊘</text>
+          </view>
+        </view>
+
+      </block>
+
+      <!-- 终点标记 -->
+      <view class="path-end">
+        <view class="path-end-dot"></view>
+        <text class="path-end-label">60天 · 终点</text>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 底部CTA -->
+  <view class="catalog-footer">
+    <button class="btn-continue" bindtap="onTapContinue">继续学习 →</button>
+  </view>
+
+</view>

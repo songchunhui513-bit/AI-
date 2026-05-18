@@ -1,0 +1,6 @@
+<view class="pill">
+  <view class="pill-track">
+    <view class="pill-fill" style="width:{{percent}}%"></view>
+  </view>
+  <text class="pill-text">{{label || current + '/' + total}}</text>
+</view>

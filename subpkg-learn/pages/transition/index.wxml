@@ -1,0 +1,46 @@
+<!-- Scene Transition: 旧场景封存 → 新场景淡入 -->
+<view class="transition" bindtap="onTapSkip">
+
+  <!-- 背景装饰 -->
+  <view class="bg-lines"></view>
+  <view class="bg-glow"></view>
+
+  <view class="content">
+
+    <!-- 旧场景：封存淡出 -->
+    <view class="old-scene">
+      <text class="scene-tag-old">SCENE {{currentStep - 1}}</text>
+      <text class="scene-name-old">{{prevLabel}}</text>
+      <view class="scene-wave-old"></view>
+    </view>
+
+    <!-- 下箭头 -->
+    <view class="arrow-down">
+      <text class="arrow-icon">↓</text>
+    </view>
+
+    <!-- 新场景：淡入 -->
+    <view class="new-scene">
+      <text class="scene-tag-new">SCENE {{currentStep}}</text>
+      <text class="scene-name-new">{{nextLabel}}</text>
+      <text class="scene-desc">{{nextDesc}}</text>
+    </view>
+
+    <!-- 进度脉冲点 -->
+    <view class="progress-dots">
+      <view class="dot dot-done" wx:if="{{currentStep > 1}}"></view>
+      <view class="dot-line" wx:if="{{currentStep > 1}}"></view>
+      <view class="dot dot-current"></view>
+      <view class="dot-line"></view>
+      <view class="dot dot-pending" wx:if="{{currentStep < totalSteps}}"></view>
+      <view class="dot-line" wx:if="{{currentStep < totalSteps && currentStep + 1 < totalSteps}}"></view>
+      <view class="dot dot-pending" wx:if="{{currentStep + 1 < totalSteps}}"></view>
+    </view>
+  </view>
+
+  <!-- 底部状态胶囊 -->
+  <view class="status-pill">
+    <view class="status-dot"></view>
+    <text class="status-text">正在封存上一段回声...</text>
+  </view>
+</view>

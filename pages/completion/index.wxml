@@ -1,0 +1,49 @@
+<!--pages/completion/index.wxml-->
+<!-- v4 定稿还原 · 完成页 -->
+
+<view class="completion">
+
+  <!-- 装饰贴纸 -->
+  <view class="sticker-star">★</view>
+  <view class="sticker-check">✓</view>
+
+  <!-- 日期标签 -->
+  <text class="comp-date">{{dateLabel}}</text>
+
+  <!-- 大印章 -->
+  <view class="comp-stamp">
+    <view class="stamp-ring"></view>
+    <text class="stamp-check">✓</text>
+    <text class="stamp-label">DONE</text>
+  </view>
+
+  <!-- 标题 -->
+  <text class="comp-day">Day {{day}}</text>
+  <text class="comp-title">{{title}}</text>
+  <view class="comp-wavy"></view>
+
+  <!-- 今日成就 -->
+  <view class="achievements-card">
+    <text class="ach-header">今日成就</text>
+    <view class="ach-list">
+      <view class="ach-item" wx:for="{{achievements}}" wx:key="*this">
+        <view class="ach-check">
+          <text class="ach-check-icon">✓</text>
+        </view>
+        <text class="ach-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Mira 寄语 -->
+  <view class="mira-note">
+    <text class="mira-note-header">Mira 的寄语</text>
+    <text class="mira-note-text">"你今天说的第一句英语，已经比昨天多了。"</text>
+  </view>
+
+  <!-- 按钮 -->
+  <view class="comp-actions">
+    <button class="comp-btn-primary" bindtap="onTapMap">查看 Day 2 路线图 →</button>
+    <button class="comp-btn-secondary" bindtap="onTapHome">返回首页</button>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="audio-player" bindtap="onTap">
+  <view class="ap-btn {{playing ? 'ap-playing' : ''}}">
+    <text class="ap-icon">{{playing ? '■' : '▶'}}</text>
+  </view>
+  <slot />
+</view>

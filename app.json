@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/splash/index",
+    "pages/catalog/index",
+    "pages/day-transition/index",
+    "pages/home/index",
+    "pages/placement/index",
+    "pages/completion/index",
+    "pages/map/index"
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg-learn",
+      "pages": [
+        "pages/warmup/index",
+        "pages/video/index",
+        "pages/transition/index",
+        "pages/dictation/index",
+        "pages/chat/index",
+        "pages/shadow/index"
+      ]
+    },
+    {
+      "root": "subpkg-review",
+      "pages": [
+        "pages/pocketbook/index",
+        "pages/profile/index"
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#7A6F60",
+    "selectedColor": "#C4471C",
+    "backgroundColor": "#FAF7F2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/map/index",
+        "text": "地图"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF7F2",
+    "navigationBarTitleText": "60天学会英语",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF7F2"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "renderer": "webview"
+}

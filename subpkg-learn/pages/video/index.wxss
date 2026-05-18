@@ -1,0 +1,438 @@
+/* subpkg-learn/pages/video/index.wxss */
+/* v4 定稿还原 · 视听 · Storybook */
+
+@import "../../../styles/tokens.wxss";
+
+.storybook {
+  min-height: 100vh;
+  padding: 144rpx 40rpx 180rpx;
+  background: var(--paper);
+  position: relative;
+}
+
+.storybook::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: repeating-linear-gradient(
+    180deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 56rpx
+  );
+}
+
+.storybook::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 720rpx 560rpx at 90% 8%, rgba(196, 71, 28, 0.04), transparent 60%),
+    radial-gradient(ellipse 640rpx 560rpx at 8% 100%, rgba(94, 115, 85, 0.05), transparent 60%);
+}
+
+/* ─── 顶栏 ─── */
+.sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.sb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.sb-arrow {
+  font-size: 32rpx;
+  color: var(--ink);
+}
+
+.sb-scene-label {
+  font-family: var(--ff-script);
+  font-size: 26rpx;
+  color: var(--terracotta);
+  letter-spacing: 2rpx;
+}
+
+.sb-scene-num {
+  font-family: var(--ff-serif);
+  font-size: 24rpx;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 机舱场景卡 ─── */
+.cabin-card {
+  background: var(--grad-cabin);
+  border-radius: var(--r-7);
+  padding: 36rpx 32rpx 28rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.cabin-glow {
+  position: absolute;
+  top: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120rpx;
+  height: 40rpx;
+  background: radial-gradient(ellipse 60rpx 30rpx at center, rgba(255, 219, 138, 0.6), transparent 70%);
+}
+
+.cabin-flight-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.cabin-flight-label {
+  font-family: var(--ff-serif);
+  font-size: 20rpx;
+  color: var(--muted);
+  letter-spacing: 2rpx;
+}
+
+.cabin-narrative {
+  font-size: 26rpx;
+  color: var(--ink-3);
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.cabin-dialogue-tag {
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  color: var(--terracotta);
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+/* 播放条 */
+.cabin-playbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cabin-play-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(196, 71, 28, 0.35);
+  flex-shrink: 0;
+}
+
+.cabin-play-icon {
+  color: #fff;
+  font-size: 22rpx;
+}
+
+.cabin-play-btn-active {
+  background: var(--terracotta-deep);
+}
+
+.cabin-wave-bars {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  height: 48rpx;
+}
+
+.wave-bar {
+  width: 6rpx;
+  background: var(--line-dashed);
+  border-radius: 4rpx;
+}
+
+.wave-bar-played {
+  background: var(--olive);
+}
+
+.cabin-time {
+  font-size: 20rpx;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ─── 进度条 ─── */
+.sb-progress {
+  height: 4rpx;
+  background: var(--line);
+  border-radius: var(--r-pill);
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.sb-progress-fill {
+  height: 100%;
+  background: var(--terracotta);
+  border-radius: var(--r-pill);
+  transition: width 0.3s var(--ease-paper);
+}
+
+/* ─── 语速控制 ─── */
+.speed-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.speed-label {
+  font-size: 20rpx;
+  color: var(--muted-3);
+  letter-spacing: 2rpx;
+}
+
+.speed-options {
+  display: flex;
+  gap: 24rpx;
+}
+
+.speed-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.speed-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--muted-3);
+}
+
+.speed-dot-active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 6rpx rgba(196, 71, 28, 0.15);
+}
+
+.speed-text {
+  font-size: 18rpx;
+  color: var(--muted-3);
+}
+
+.speed-text-active {
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+/* ─── 对话区 ─── */
+.dialogue-section-tag {
+  font-family: var(--ff-script);
+  font-size: 26rpx;
+  color: var(--terracotta);
+  margin-bottom: 16rpx;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.dialogue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.dialogue-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: var(--paper-warm);
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-5);
+}
+
+/* 头像 */
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-olive {
+  background: linear-gradient(135deg, var(--olive), #3D4F38);
+}
+
+.avatar-terra {
+  background: var(--terracotta-12);
+}
+
+.avatar-blue {
+  background: linear-gradient(135deg, #2A3D52, #1A2535);
+}
+
+.avatar-initial {
+  font-family: var(--ff-script);
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #FAF7F2;
+}
+
+.avatar-terra .avatar-initial {
+  color: var(--terracotta);
+}
+
+/* 文本 */
+.dialogue-text-zone {
+  flex: 1;
+}
+
+.dialogue-speaker {
+  font-family: var(--ff-script);
+  font-size: 22rpx;
+  margin-bottom: 6rpx;
+}
+
+.speaker-olive {
+  color: var(--olive);
+}
+
+.speaker-terra {
+  color: var(--terracotta);
+}
+
+.speaker-blue {
+  color: #4A6B8A;
+}
+
+.dialogue-en {
+  font-family: var(--ff-italic);
+  font-size: 30rpx;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.5;
+  display: block;
+}
+
+.dialogue-zh {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 6rpx;
+  display: block;
+}
+
+/* 播放按钮 */
+.dialogue-play {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--terracotta-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dialogue-play-active {
+  background: var(--terracotta);
+}
+
+.dialogue-play-active .dialogue-play-icon {
+  color: #fff;
+}
+
+.dialogue-play-icon {
+  color: var(--terracotta);
+  font-size: 24rpx;
+}
+
+.dialogue-play-done {
+  background: var(--paper-deep);
+}
+
+.dialogue-play-done .dialogue-play-icon {
+  color: var(--muted-3);
+}
+
+.dialogue-play-loading {
+  background: var(--paper-deep);
+}
+
+.dialogue-loading-spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid var(--muted-3);
+  border-top-color: var(--terracotta);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── 底部操作 ─── */
+.sb-actions {
+  display: flex;
+  gap: 20rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-replay {
+  flex: 1;
+  padding: 26rpx 0;
+  background: transparent;
+  border: 2rpx solid var(--line-card);
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 26rpx;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+  line-height: 1;
+}
+
+.btn-next {
+  flex: 1.5;
+  padding: 28rpx 0;
+  background: var(--ink);
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: var(--ff-serif);
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: 1.6rpx;
+  box-shadow: var(--sh-card);
+  line-height: 1;
+}
+
+.btn-next::after,
+.btn-replay::after {
+  border: none;
+}
+
+.dialogue-card-active {
+  background: rgba(196, 71, 28, 0.04);
+  border-color: rgba(196, 71, 28, 0.18);
+}

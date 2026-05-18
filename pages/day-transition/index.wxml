@@ -1,0 +1,56 @@
+<!-- pages/day-transition/index.wxml -->
+<!-- 学习页转场动画 · 纯 view + CSS，零 SVG 标签 -->
+
+<view class="transition-page {{fadeOut ? 'fade-out' : ''}}">
+
+  <!-- 飞行路径（垂直虚线） -->
+  <view class="flight-line"
+/>
+
+  <!-- 起点圆点 -->
+  <view class="path-dot path-dot-start"
+/>
+  <!-- 终点圆点 -->
+  <view class="path-dot path-dot-end"
+/>
+
+  <!-- 飞机：view 绝对定位 + JS setData 驱动 -->
+  <view
+    class="plane {{planeVisible ? 'plane-show' : ''}}"
+    style="left: {{planeLeft}}%; top: {{planeTop}}%; transform: translate(-50%, -50%) rotate({{planeRotate}}deg);"
+  >
+    <view class="plane-fuselage"
+/>
+    <view class="plane-wing-l"
+/>
+    <view class="plane-wing-r"
+/>
+    <view class="plane-tail"
+/>
+  </view>
+
+  <!-- 起点 / 终点标签 -->
+  <view class="label-pek"
+>PEK</view>
+  <view class="label-sfo"
+>SFO</view>
+
+  <!-- 中心文字 -->
+  <view class="center-text"
+>
+    <view class="day-num"
+>Day {{day}}</view>
+    <view class="unit-name"
+>{{unitName}}</view>
+  </view>
+
+  <!-- START 印章 -->
+  <view class="start-stamp"
+>
+    <view class="stamp-circle"
+/>
+    <text class="stamp-text"
+>START</text>
+  </view>
+
+</view>

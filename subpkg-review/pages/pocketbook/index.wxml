@@ -1,0 +1,106 @@
+<view class="page">
+  <!-- 顶栏 -->
+  <view class="header">
+    <view class="header-left" bindtap="onTapBack">
+      <text class="header-arrow">←</text>
+      <text class="header-title">口袋本 · 今日材料</text>
+    </view>
+    <text class="header-meta">场景 6/6 · 3 min</text>
+  </view>
+
+  <!-- 统计卡 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-num terracotta">{{stats.paragraphs}}</text>
+      <text class="stat-label">段落</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.sentences}}</text>
+      <text class="stat-label">句子</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num olive">{{stats.vocab}}</text>
+      <text class="stat-label">词汇</text>
+    </view>
+  </view>
+
+  <!-- 段落卡片 -->
+  <view class="paragraph-card">
+    <view class="para-header">
+      <text class="para-badge">段落 1/1</text>
+      <view class="para-status">
+        <view class="status-dot"></view>
+        <text class="status-text">已掌握</text>
+      </view>
+    </view>
+    <text class="para-title">{{paragraphTitle}}</text>
+    <text class="para-body">{{paragraphText}}</text>
+    <view class="para-actions">
+      <view class="para-btn">
+        <text>▶ 播放原声</text>
+      </view>
+      <view class="para-btn">
+        <image class="icon-mic-sm" src="/images/icons/mic-muted.svg" mode="aspectFit" /><text> 全文复述</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分隔标签 -->
+  <view class="section-divider">
+    <view class="divider-line"></view>
+    <text class="divider-text">重点句子</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <!-- 句子复习卡 -->
+  <view class="review-list">
+    <view
+      wx:for="{{sentences}}"
+      wx:key="id"
+      class="review-card {{item.rated ? 'review-done' : ''}}"
+    >
+      <text class="review-index">{{index + 1}}/{{sentences.length}}</text>
+      <text class="review-en">"{{item.english}}"</text>
+      <text class="review-zh">{{item.chinese}}</text>
+
+      <!-- 评分按钮 -->
+      <view class="rate-btns" wx:if="{{!item.rated}}">
+        <view class="rate-btn btn-again" bindtap="onRate" data-id="{{item.id}}" data-rating="1">Again</view>
+        <view class="rate-btn btn-hard" bindtap="onRate" data-id="{{item.id}}" data-rating="2">Hard</view>
+        <view class="rate-btn btn-good" bindtap="onRate" data-id="{{item.id}}" data-rating="3">Good</view>
+      </view>
+
+      <view class="rate-done" wx:if="{{item.rated}}">
+        <text wx:if="{{item.rating === 1}}">已标记 · 需复习</text>
+        <text wx:elif="{{item.rating === 2}}">已标记 · 较难</text>
+        <text wx:else>已标记 · 掌握</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 词汇速览 -->
+  <view class="vocab-section">
+    <view class="vocab-header" bindtap="onToggleVocab">
+      <text class="vocab-title">今日词汇</text>
+      <text class="vocab-toggle">{{vocabExpanded ? '收起 ↑' : '展开 ' + vocabList.length + ' 个 →'}}</text>
+    </view>
+    <view class="vocab-tags" wx:if="{{vocabExpanded}}">
+      <view wx:for="{{vocabList}}" wx:key="id" class="vocab-tag">
+        {{item.english}} {{item.phonetic ? '/' + item.phonetic + '/' : ''}} {{item.chinese}}
+      </view>
+    </view>
+    <view class="vocab-preview" wx:if="{{!vocabExpanded}}">
+      <view wx:for="{{vocabList.slice(0,4)}}" wx:key="id" class="vocab-tag">
+        {{item.english}}
+      </view>
+      <text wx:if="{{vocabList.length > 4}}" class="vocab-more">+{{vocabList.length - 4}}</text>
+    </view>
+  </view>
+
+  <!-- 完成按钮 -->
+  <button class="btn-complete {{allRated ? '' : 'btn-disabled'}}" bindtap="onTapComplete">
+    完成今日学习 →
+  </button>
+</view>

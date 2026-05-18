@@ -1,0 +1,47 @@
+<view class="page">
+  <!-- 顶栏 -->
+  <view class="header">
+    <view class="header-left" bindtap="onTapBack">
+      <text class="header-arrow">←</text>
+      <text class="header-title">暖场 · {{lessonTitle}}</text>
+    </view>
+  </view>
+
+  <!-- 标题区 -->
+  <view class="section-title">
+    <text class="title-text">5 个老朋友</text>
+    <view class="title-line"></view>
+    <text class="title-hint">先熟悉今天会遇到的词块，点击可听发音</text>
+  </view>
+
+  <!-- Chunk 列表 -->
+  <view class="chunk-list">
+    <view
+      wx:for="{{chunks}}"
+      wx:key="id"
+      class="chunk-item"
+      bindtap="onTapPlay"
+      data-id="{{item.id}}"
+    >
+      <view class="chunk-play">
+        <text class="play-icon {{playingId === item.id ? 'playing' : ''}}">{{playingId === item.id ? '■' : '▶'}}</text>
+      </view>
+      <view class="chunk-body">
+        <text class="chunk-en">{{item.english}}</text>
+        <text class="chunk-zh muted">{{item.chinese}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{chunks.length === 0}}">
+    <text class="empty-text">今日暂无暖场内容</text>
+    <text class="empty-sub muted">直接进入对话学习</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-actions">
+    <button class="btn-secondary" bindtap="onTapBack">← 返回首页</button>
+    <button class="btn-primary" bindtap="onTapContinue">进入对话 →</button>
+  </view>
+</view>

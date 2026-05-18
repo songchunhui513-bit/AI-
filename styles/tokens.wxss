@@ -1,0 +1,174 @@
+/* ============================================================
+   tokens.wxss · 外派日记 Design Tokens(小程序版)
+   60天学会英语 · v1.0 · 2026-05-12
+   来源:prototype/design-tokens.css(Designer agent 产出)
+   修订:Designer §5 A1 — --muted-2 由 #B5AC9E 上调至 #9A8E7E
+   (对比度从 2.4:1 → 4.5:1+,达 WCAG AA)
+   ============================================================ */
+
+page {
+  /* ---------- Color · Paper ---------- */
+  --paper:            #FAF7F2;
+  --paper-warm:       #FDFBF6;
+  --paper-deep:       #F8F3E6;
+  --paper-cream:      #F6EFDA;
+  --paper-amber:      #FBF4E0;
+  --paper-amber-deep: #F4ECD0;
+  --paper-pocket:     #F8F0DA;
+  --paper-pocket-deep:#F1E5C2;
+
+  /* ---------- Color · Ink ---------- */
+  --ink:              #1E1B16;
+  --ink-soft:         #2A2620;
+  --ink-2:            #3D352B;
+  --ink-3:            #4A4338;
+  --muted:            #7A6F60;
+  --muted-2:          #9A8E7E;   /* ⬆ 修订 R1 gap (was #B5AC9E) */
+  --muted-3:          #C9BFAF;
+
+  /* ---------- Color · Accent · Terracotta ---------- */
+  --terracotta:       #C4471C;
+  --terracotta-2:     #DA6F4A;
+  --terracotta-deep:  #8A2F12;
+  --terracotta-12:    rgba(196,71,28,0.12);
+  --terracotta-18:    rgba(196,71,28,0.18);
+  --terracotta-06:    rgba(196,71,28,0.06);
+  --terracotta-35:    rgba(196,71,28,0.35);
+
+  /* ---------- Color · 第二/第三色 ---------- */
+  --olive:            #5E7355;
+  --olive-light:      #8AA579;
+  --olive-07:         rgba(94,115,85,0.07);
+  --olive-32:         rgba(94,115,85,0.32);
+
+  --amber:            #F5C97A;
+  --amber-soft:       #FCD98A;
+  --amber-text:       #F8EFDB;
+  --amber-meta:       #F0E6D2;
+
+  /* ---------- Color · Hairline ---------- */
+  --line:             rgba(30,27,22,0.08);
+  --line-2:           rgba(30,27,22,0.06);
+  --line-card:        rgba(30,27,22,0.10);
+  --line-card-strong: rgba(30,27,22,0.12);
+  --line-dashed:      rgba(30,27,22,0.14);
+  --line-dashed-2:    rgba(30,27,22,0.18);
+
+  /* ---------- Typography ---------- */
+  --ff-serif:    "Source Serif 4", "Songti SC", "Source Han Serif SC", "STSongti-SC-Regular", serif;
+  --ff-italic:   "Newsreader", "Source Serif 4", "Songti SC", serif;
+  --ff-script:   "Caveat", "Source Serif 4", "Snell Roundhand", cursive;
+  --ff-zh:       -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  /* ---------- Typography · Scale(单位 rpx 在 wxss 中 1px = 2rpx) ---------- */
+  --fs-display:  100rpx;
+  --fs-display-n:152rpx;
+  --fs-h1:       88rpx;
+  --fs-h2:       56rpx;
+  --fs-h3:       44rpx;
+  --fs-h4:       36rpx;
+  --fs-body-l:   32rpx;
+  --fs-body:     29rpx;
+  --fs-body-s:   27rpx;
+  --fs-meta:     24rpx;
+  --fs-eyebrow:  22rpx;
+  --fs-micro:    21rpx;
+
+  /* ---------- Line height ---------- */
+  --lh-tight:    1.1;
+  --lh-snug:     1.4;
+  --lh-body:     1.55;
+  --lh-loose:    1.8;
+
+  /* ---------- Letter spacing ---------- */
+  --ls-display:  -1rpx;
+  --ls-eyebrow:  4rpx;
+  --ls-tag:      8rpx;
+  --ls-cta:      3rpx;
+
+  /* ---------- Spacing ---------- */
+  --space-1:     8rpx;
+  --space-2:     16rpx;
+  --space-3:     24rpx;
+  --space-4:     32rpx;
+  --space-5:     48rpx;
+  --space-6:     64rpx;
+  --space-7:     112rpx;
+
+  /* ---------- Radius ---------- */
+  --r-1:         4rpx;
+  --r-2:         8rpx;
+  --r-3:         12rpx;
+  --r-4:         16rpx;
+  --r-5:         20rpx;
+  --r-6:         24rpx;
+  --r-7:         28rpx;
+  --r-pill:      9999rpx;
+
+  /* ---------- Border ---------- */
+  --bw-hair:     2rpx;
+  --bw-card:     2rpx;
+  --bw-active:   3rpx;
+
+  /* ---------- Shadow ---------- */
+  --sh-card:     0 2rpx 6rpx rgba(30,27,22,0.05);
+  --sh-card-2:   0 4rpx 8rpx rgba(30,27,22,0.06);
+  --sh-audio:    0 2rpx 4rpx rgba(30,27,22,0.04);
+  --sh-rec:      0 12rpx 40rpx rgba(30,27,22,0.22);
+  --sh-cta:      0 8rpx 28rpx rgba(30,27,22,0.18);
+  --sh-cta-warm: 0 12rpx 40rpx rgba(245,201,122,0.30);
+  --sh-mic:      0 4rpx 16rpx rgba(196,71,28,0.32);
+  --sh-passport: 0 28rpx 72rpx rgba(0,0,0,0.50);
+  --sh-inner-hi: inset 0 2rpx 0 rgba(255,255,255,0.5);
+
+  /* ---------- Gradient ---------- */
+  --grad-paper-card: linear-gradient(180deg, #FDFBF6 0%, #F8F3E6 100%);
+  --grad-paper-form: linear-gradient(180deg, #FDFBF6 0%, #F6EFDA 100%);
+  --grad-paper-map:  linear-gradient(180deg, #FBF4E0 0%, #F4ECD0 100%);
+  --grad-cabin:      linear-gradient(180deg, #F4ECD8 0%, #FAF3DD 50%, #F6EFD9 100%);
+  --grad-splash:     linear-gradient(180deg, #2E2820 0%, #1E1B16 65%, #1E1B16 100%);
+  --grad-shadow-gate:linear-gradient(180deg, #2A302A 0%, #1F2620 100%);
+  --grad-terracotta: linear-gradient(90deg, #C4471C 0%, #DA6F4A 100%);
+  --grad-olive:      linear-gradient(90deg, #5E7355 0%, #8AA579 100%);
+
+  /* ---------- Motion ---------- */
+  --ease-paper:  cubic-bezier(0.4, 0.0, 0.2, 1);
+  --dur-fast:    120ms;
+  --dur-base:    220ms;
+  --dur-slow:    360ms;
+
+  /* ---------- Safe Area ---------- */
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── 手绘 SVG Icon 工具类 ─── */
+.icon-plane,
+.icon-plane-sm {
+  display: inline-block;
+  vertical-align: middle;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.icon-plane    { width: 24rpx; height: 24rpx; }
+.icon-plane-sm { width: 20rpx; height: 20rpx; }
+
+.icon-mic,
+.icon-mic-sm,
+.icon-mic-lg {
+  display: inline-block;
+  vertical-align: middle;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.icon-mic-sm { width: 24rpx; height: 24rpx; }
+.icon-mic    { width: 28rpx; height: 28rpx; }
+.icon-mic-lg { width: 56rpx; height: 56rpx; }
+
+/* ─── 全局按钮按下反馈 ─── */
+.button-press:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}

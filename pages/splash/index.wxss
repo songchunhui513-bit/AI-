@@ -1,0 +1,204 @@
+/* pages/splash/index.wxss */
+/* v4 定稿还原 · 护照封面 · Splash */
+
+@import "../../styles/animations.wxss";
+
+.splash {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 径向光晕 */
+.splash-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 600rpx 400rpx at 50% 30%, rgba(196, 162, 90, 0.08), transparent 70%),
+    radial-gradient(ellipse 800rpx 800rpx at 50% 100%, rgba(30, 27, 22, 0.3), transparent 60%);
+}
+
+/* 内容区 */
+.splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 72rpx 80rpx;
+}
+
+/* 金色国徽圆 */
+.passport-stamp {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(196, 162, 90, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 48rpx;
+  position: relative;
+  animation: stampIn 0.8s ease-out 0.3s both;
+}
+
+.stamp-ring {
+  position: absolute;
+  inset: 8rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(196, 162, 90, 0.3);
+}
+
+.stamp-star {
+  font-size: 48rpx;
+  color: rgba(196, 162, 90, 0.7);
+  line-height: 1;
+}
+
+/* PASSPORT 标签 */
+.stamp-label {
+  font-family: var(--ff-serif);
+  font-size: 26rpx;
+  letter-spacing: 12rpx;
+  color: rgba(196, 162, 90, 0.7);
+  margin-bottom: 12rpx;
+}
+
+.stamp-sub {
+  font-family: var(--ff-serif);
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 40rpx;
+}
+
+/* 装饰金线 */
+.gold-line {
+  width: 360rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(196, 162, 90, 0.3), transparent);
+  margin-bottom: 40rpx;
+}
+
+/* 品牌字 */
+.brand-script {
+  font-family: var(--ff-script);
+  font-size: 28rpx;
+  color: rgba(196, 162, 90, 0.6);
+  letter-spacing: 4rpx;
+  margin-bottom: 12rpx;
+}
+
+.brand-title {
+  font-family: var(--ff-serif);
+  font-size: 76rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: -1rpx;
+  margin-bottom: 8rpx;
+}
+
+.brand-en {
+  font-family: var(--ff-script);
+  font-size: 28rpx;
+  color: rgba(196, 162, 90, 0.5);
+  letter-spacing: 2rpx;
+  margin-bottom: 48rpx;
+}
+
+/* 护照数据卡 */
+.passport-data {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-2);
+  padding: 24rpx 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.passport-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.passport-label {
+  font-size: 18rpx;
+  letter-spacing: 4rpx;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.passport-value {
+  font-family: var(--ff-serif);
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.passport-no {
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 2rpx;
+  margin-top: 4rpx;
+}
+
+/* 机读区 */
+.machine-zone {
+  display: flex;
+  gap: 2rpx;
+  margin-bottom: 56rpx;
+}
+
+.machine-bar {
+  width: 4rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2rpx;
+}
+
+/* 名言 */
+.quote-zone {
+  text-align: center;
+  margin-bottom: 48rpx;
+  padding: 0 20rpx;
+  animation: fadeSlideUp 0.6s ease-out 0.5s both;
+}
+
+.quote-text {
+  font-family: var(--ff-italic);
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  line-height: 1.5;
+  display: block;
+}
+
+/* CTA 按钮 */
+.splash-cta {
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 28rpx 72rpx;
+  font-family: var(--ff-serif);
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 32rpx rgba(196, 71, 28, 0.4);
+  white-space: nowrap;
+}
+
+.splash-cta::after {
+  border: none;
+}
+
+.splash-cta:active {
+  transform: scale(0.96);
+}
